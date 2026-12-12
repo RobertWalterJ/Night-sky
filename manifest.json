@@ -1,0 +1,117 @@
+{
+ "files": {
+  "tle/stations.txt": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:35:10.454Z",
+   "count": 12,
+   "bytes": 2016,
+   "error": null,
+   "lastTried": "2026-12-11T07:39:54.169Z"
+  },
+  "tle/visual.txt": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:35:14.781Z",
+   "count": 155,
+   "bytes": 26040,
+   "error": null,
+   "lastTried": "2026-12-11T07:40:08.669Z"
+  },
+  "tle/gnss.txt": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:35:19.318Z",
+   "count": 151,
+   "bytes": 25368,
+   "error": null,
+   "lastTried": "2026-12-11T07:40:08.670Z"
+  },
+  "tle/geo.txt": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:35:24.003Z",
+   "count": 550,
+   "bytes": 92400,
+   "error": null,
+   "lastTried": "2026-12-11T07:40:08.670Z"
+  },
+  "tle/weather.txt": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:35:28.462Z",
+   "count": 74,
+   "bytes": 12432,
+   "error": null,
+   "lastTried": "2026-12-11T07:40:08.671Z"
+  },
+  "tle/resource.txt": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:35:32.790Z",
+   "count": 166,
+   "bytes": 27888,
+   "error": null,
+   "lastTried": "2026-12-11T07:40:08.671Z"
+  },
+  "tle/science.txt": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:35:37.093Z",
+   "count": 44,
+   "bytes": 7392,
+   "error": null,
+   "lastTried": "2026-12-11T07:40:08.672Z"
+  },
+  "tle/amateur.txt": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:35:41.375Z",
+   "count": 94,
+   "bytes": 15792,
+   "error": null,
+   "lastTried": "2026-12-11T07:40:08.672Z"
+  },
+  "tle/cubesat.txt": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:35:45.872Z",
+   "count": 85,
+   "bytes": 14280,
+   "error": null,
+   "lastTried": "2026-12-11T07:40:08.672Z"
+  },
+  "tle/oneweb.txt": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:35:50.469Z",
+   "count": 651,
+   "bytes": 109368,
+   "error": null,
+   "lastTried": "2026-12-11T07:40:08.672Z"
+  },
+  "tle/starlink.txt": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:35:56.813Z",
+   "count": 10551,
+   "bytes": 1772568,
+   "error": null,
+   "lastTried": "2026-12-11T07:40:08.673Z"
+  },
+  "decaying.json": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:36:01.414Z",
+   "count": 114,
+   "error": null,
+   "lastTried": "2026-12-11T07:40:08.685Z"
+  },
+  "satcat-min.json": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:36:06.827Z",
+   "count": 1986,
+   "bytes": 219281,
+   "error": null,
+   "lastTried": "2026-12-11T07:40:08.686Z"
+  },
+  "events.json": {
+   "ok": true,
+   "fetchedAt": "2026-12-12T02:36:09.596Z",
+   "count": 39,
+   "error": null,
+   "lastTried": "2026-12-04T15:02:55.129Z"
+  }
+ },
+ "generatedAt": "2026-12-12T02:36:09.596Z",
+ "version": 1,
+ "note": "Snapshots for Night Sky. Sources: CelesTrak (GP, SATCAT) and The Space Devs Launch Library 2. See .github/scripts/prefetch.mjs."
+}
