@@ -166,3 +166,7 @@ Copy `blender/glb/*.glb` into `models/` when you're done.
 - Earth: NASA Blue Marble, via three.js.
 - Saturn: Solar System Scope, CC BY 4.0.
 - Sun, Mercury, Venus, Mars, Uranus and Neptune: procedurally generated.
+
+## Licence
+
+The code is released under the [MIT License](LICENSE), copyright Robert Walter-Joseph. Third-party data, artwork, fonts and libraries listed above keep their own licences.
