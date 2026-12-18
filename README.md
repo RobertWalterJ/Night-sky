@@ -2,6 +2,8 @@
 
 A stargazing app that installs on your phone straight from GitHub Pages. No app store and no build step.
 
+Created by Robert Walter-Joseph ([@RobertWalterJ](https://github.com/RobertWalterJ)).
+
 ## What it does
 
 **Overhead**
