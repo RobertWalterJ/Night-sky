@@ -1,6 +1,6 @@
 // Sky events calendar: meteor showers, eclipses, comets, planets, the Moon and the seasons.
 // Everything here is computed for the user's location except the hand-written eclipse path notes.
-import { $, $$, esc, state, now, emit, fmtTime, compass, D2R, R2D, clamp, toast, cachedJSON } from './util.js';
+import { $, $$, esc, state, now, emit, fmtTime, dot, compass, D2R, R2D, clamp, toast, cachedJSON } from './util.js';
 import { observer, bodyHorizontal, constellationOf, radecVec, eqjToEnuFn, altAzFromEnu, nelm, enuFromAltAz } from './astro.js';
 import { comets, loadComets, cometState, bestView, perihelionNear } from './comets.js';
 const A = window.Astronomy;
@@ -68,7 +68,7 @@ function showerEvents(from, to) {
     ev.push({
       type: 'meteor', icon: '☄', title: `${name} meteor shower`, date: best?.t || peak, sort: best?.t || peak,
       sub: `${note}. Up to ${zhr}/h under perfect skies; from your sky expect about ${rate}/h at best. Active ${active}.`,
-      look: best ? `Lie back and look about 45° away from the radiant in ${constellationOf(ra, dec)}, which is ${Math.round(best.alt)}° up in the ${compass(best.az)} at ${fmtTime(best.t)}.` : 'The radiant stays below your horizon during darkness.',
+      look: best ? dot(`Lie back and look about 45° away from the radiant in ${constellationOf(ra, dec)}, which is ${Math.round(best.alt)}° up in the ${compass(best.az)} at ${fmtTime(best.t)}.`) : 'The radiant stays below your horizon during darkness.',
       bestFrom: dec > 30 ? 'Northern Hemisphere' : dec < -15 ? 'Southern Hemisphere' : dec > 5 ? 'Both hemispheres, a little better from the north' : 'Both hemispheres, a little better from the south',
       moon: `${Math.round(ill * 100)}% Moon${mo && mo.alt > 0 ? ', up at the time' : ', down at the time'}`,
       rating: rate >= 40 ? 3 : rate >= 15 ? 2 : rate >= 5 ? 1 : 0,
@@ -116,7 +116,7 @@ function eclipseEvents(from, to) {
       ev.push({
         type: 'eclipse', icon: '◑', title: `Next solar eclipse from ${state.name}`, date: t, sort: t, highlight: true,
         sub: `${ls.kind === 'partial' ? 'Partial' : ls.kind[0].toUpperCase() + ls.kind.slice(1)} eclipse from here, with ${Math.round(ls.obscuration * 100)}% of the Sun's disc covered.`,
-        look: `Sun ${Math.round(ls.peak.altitude)}° up at maximum, ${fmtTime(t)}. Starts ${fmtTime(ls.partial_begin.time.date)}, ends ${fmtTime(ls.partial_end.time.date)}.`,
+        look: dot(`Sun ${Math.round(ls.peak.altitude)}° up at maximum, ${fmtTime(t)}. Starts ${fmtTime(ls.partial_begin.time.date)}, ends ${fmtTime(ls.partial_end.time.date)}.`),
         bestFrom: SOLAR_PATHS[ymd(t)] || '', rating: ls.obscuration > .9 ? 3 : ls.obscuration > .4 ? 2 : 1,
         facts: [['Date', t.toLocaleDateString([], { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' })]],
       });
@@ -261,7 +261,7 @@ function showInSky(e) {
   let o = s;
   if (s.kind === 'point') { const v = eqjToEnuFn(s.at)(...radecVec(s.ra, s.dec)); const aa = altAzFromEnu(v); o = { ...s, v, alt: aa.alt, az: aa.az }; }
   emit('goto', o);
-  toast(`Sky set to ${s.at.toLocaleDateString([], { month: 'short', day: 'numeric' })}, ${fmtTime(s.at)}. Tap Now to return.`, 4000);
+  toast(dot(`Sky set to ${s.at.toLocaleDateString([], { month: 'short', day: 'numeric' })}, ${fmtTime(s.at)}. Tap Now to return.`), 4000);
 }
 function ics(e) {
   const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');

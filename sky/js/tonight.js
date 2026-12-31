@@ -1,5 +1,5 @@
 // Tonight view: stargazing score, hourly timeline, Sun/Moon, planets, passes, deep-sky picks, aurora
-import { state, store, $, $$, esc, now, fmtTime, fmtHour, compass, cachedJSON, clamp, D2R, R2D, emit } from './util.js';
+import { state, store, $, $$, esc, now, fmtTime, fmtHour, dot, compass, cachedJSON, clamp, D2R, R2D, emit } from './util.js';
 import { bodyHorizontal, nightWindow, moonInfo, PLANETS, riseSet, transit, cat, eqjToEnuFn, constellationOf, radecVec, GALACTIC_CENTRE, BORTLE, nelm } from './astro.js';
 import { upcomingEvents, until, visiblePasses, targetCoords } from './events.js';
 import { starCount } from './overhead.js';
@@ -70,7 +70,7 @@ async function renderForecast(win, t) {
   const mi = moonInfo(t);
   const avgCloud = darkHours.length ? Math.round(darkHours.reduce((a, h) => a + h.cloud, 0) / darkHours.length) : (cur?.cloud ?? 0);
   $('#heroDetail').textContent = best && best.s >= 20
-    ? `Best window ${fmtTime(best.from)} to ${fmtTime(best.to)}. Average cloud ${avgCloud}% through the dark hours.`
+    ? dot(`Best window ${fmtTime(best.from)} to ${fmtTime(best.to)}. Average cloud ${avgCloud}% through the dark hours.`)
     : `Cloud averages ${avgCloud}% through the dark hours. The sky chart still shows what is up there.`;
   const pills = [`${mi.name} · ${Math.round(mi.illum * 100)}%`, cur ? `${Math.round(cur.temp)}°C` : '', cur ? `Humidity ${Math.round(cur.rh)}%` : '', cur ? `Seeing ${cur.seeing > .8 ? 'steady' : cur.seeing > .55 ? 'average' : 'turbulent'}` : '', cur ? `Transparency ${cur.trans > .8 ? 'clear' : cur.trans > .55 ? 'fair' : 'hazy'}` : ''].filter(Boolean);
   $('#heroPills').innerHTML = pills.map(p => `<span class="pill">${esc(p)}</span>`).join('');

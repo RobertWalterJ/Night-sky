@@ -56,6 +56,8 @@ export function fmtTime(d, withDay = false) {
   if (withDay) o.weekday = 'short';
   return d.toLocaleTimeString([], o);
 }
+// Joins a sentence that ends with a time such as "9:15 p.m." without doubling the full stop.
+export const dot = s => s.replace(/\.\.(?=\s|$)/g, '.');
 export const fmtHour = d => d.toLocaleTimeString([], { hour: 'numeric', hour12: !state.use24 }).replace(/\s?[AP]M/i, m => m.trim()[0].toLowerCase());
 export const COMPASS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
 export const compass = az => COMPASS[Math.round(((az % 360) + 360) % 360 / 22.5) % 16];
